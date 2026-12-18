@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101c2c"><title>Hockey Rivals — 0.1.1</title>
+<style>
+:root{--bg:#0b1421;--panel:#142337;--panel2:#1a2c43;--line:#29415d;--text:#f2f6fb;--muted:#9db0c5;--lime:#c8f169;--blue:#6cb8ff;--red:#ff7777;--gold:#f4c86a;--radius:18px}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#233d5b 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button{font:inherit;cursor:pointer}.app{max-width:1180px;margin:auto;padding:18px 18px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:var(--lime);color:#152234;display:grid;place-items:center;font-size:23px;font-weight:900;box-shadow:0 8px 25px #c8f16933}.brand h1{font-size:18px;line-height:1;margin:0;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:5px;letter-spacing:1.6px}.topright{display:flex;align-items:center;gap:9px}.pill{border:1px solid var(--line);background:#142337;border-radius:99px;padding:8px 12px;color:var(--muted);font-size:12px}.coins{color:var(--gold);font-weight:700}.layout{display:grid;grid-template-columns:220px 1fr;gap:20px}.side{background:#101e30;border:1px solid var(--line);border-radius:var(--radius);padding:12px;height:max-content;position:sticky;top:15px}.navbtn{width:100%;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:12px;text-align:left;display:flex;gap:11px;align-items:center;margin:2px 0}.navbtn.active,.navbtn:hover{background:#233852;color:var(--text)}.navbtn.active{box-shadow:inset 3px 0 var(--lime)}.navicon{width:22px;text-align:center}.sidefoot{border-top:1px solid var(--line);margin-top:12px;padding:14px 10px 4px;color:var(--muted);font-size:11px}.main{min-width:0}.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 0 17px}.eyebrow{color:var(--lime);font-size:11px;letter-spacing:1.8px;font-weight:800;text-transform:uppercase}.welcome h2{font-size:27px;margin:5px 0 0;letter-spacing:-.7px}.muted{color:var(--muted)}.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:750;background:var(--lime);color:#142235}.btn.secondary{background:#243a54;color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}.hero{background:linear-gradient(115deg,#203b58,#172b43 62%,#263d50);border:1px solid #3b5a77;border-radius:22px;padding:20px;display:grid;grid-template-columns:1.2fr .8fr;gap:15px;overflow:hidden;position:relative}.hero:after{content:'🏑';position:absolute;right:9%;top:10%;font-size:110px;opacity:.08;transform:rotate(-25deg)}.hero h3{font-size:21px;margin:7px 0}.matchline{display:flex;align-items:center;gap:14px;margin:17px 0 10px}.club{display:flex;align-items:center;gap:8px;font-weight:800}.crest{width:42px;height:42px;border-radius:13px;background:#dce8f4;color:#17283c;display:grid;place-items:center;font-size:22px}.vs{color:var(--muted);font-size:12px}.matchinfo{align-self:center;text-align:right;z-index:1}.matchinfo strong{display:block;font-size:26px}.matchinfo small{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:23px;margin-top:4px}.stat em{font-size:11px;color:var(--lime);font-style:normal}.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.cardhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.cardhead h3{font-size:15px;margin:0}.link{color:var(--lime);font-size:12px;border:0;background:none}.rowitem{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #263a50}.rowitem:last-child{border:0}.avatar{width:38px;height:38px;border-radius:12px;background:#2c4662;display:grid;place-items:center;font-weight:800}.grow{flex:1;min-width:0}.grow strong{display:block;font-size:13px}.grow small{color:var(--muted);font-size:11px}.rating{font-weight:850;color:var(--lime)}.tag{font-size:10px;padding:4px 7px;border-radius:7px;background:#29445f;color:#c5d6e8}.news{font-size:12px;color:#c6d3e1}.news b{color:var(--text)}.news time{color:var(--muted);display:block;font-size:10px;margin-bottom:3px}.page{display:none}.page.active{display:block}.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:5px 0 17px}.pagehead h2{margin:4px 0;font-size:25px}.tablewrap{overflow:auto;border-radius:15px;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:520px;background:var(--panel)}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid #263a50;font-size:12px}th{color:var(--muted);font-weight:650;background:#192b40}tr:last-child td{border:0}.pos{font-size:10px;color:var(--muted);background:#263c55;padding:4px 7px;border-radius:6px}.bar{height:6px;background:#2a4059;border-radius:8px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--lime);border-radius:8px}.playergrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.player{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px;display:flex;gap:10px;align-items:center}.player .avatar{width:43px;height:43px}.playerstats{display:flex;gap:10px;color:var(--muted);font-size:10px;margin-top:5px}.ratingbox{margin-left:auto;font-size:20px;font-weight:900;color:var(--lime)}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}.tab{border:1px solid var(--line);background:#15263a;color:var(--muted);padding:8px 12px;border-radius:9px;font-size:12px}.tab.active{background:#d0f47d;color:#182638;border-color:#d0f47d;font-weight:800}.tactics{display:grid;grid-template-columns:1fr 250px;gap:14px}.rink{min-height:400px;border:5px solid #d5e5ee;border-radius:45px;background:linear-gradient(90deg,#dceaf0 0 49.6%,#b5d3e0 49.7% 50.3%,#dceaf0 50.4%);position:relative;display:flex;justify-content:space-around;align-items:center;padding:30px 12px;color:#14283a;overflow:hidden}.rink:before,.rink:after{content:'';position:absolute;top:25%;bottom:25%;width:18%;border:3px solid #75a8bd;border-radius:50%}.rink:before{left:-10%}.rink:after{right:-10%}.lineup{display:flex;flex-direction:column;gap:32px;z-index:1}.slot{background:#172d45;color:white;border:2px solid #e8f4f8;border-radius:50%;width:53px;height:53px;display:grid;place-items:center;font-size:10px;font-weight:800;box-shadow:0 4px 10px #14283a33}.slot small{display:block;font-size:8px;color:#c8f169}.bench{display:grid;gap:8px}.benchitem{padding:9px;background:#1d334c;border-radius:10px;font-size:11px;display:flex;justify-content:space-between}.marketgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.marketitem{background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:15px}.marketitem .price{color:var(--gold);font-weight:850}.marketitem button{padding:8px 10px;font-size:11px}.fixture{display:flex;align-items:center;justify-content:space-between;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:13px;margin-bottom:8px;gap:10px;font-size:12px}.score{font-weight:900;font-size:16px}.profilehero{display:flex;align-items:center;gap:15px;padding:18px;background:linear-gradient(120deg,#243e5a,#15263b);border:1px solid var(--line);border-radius:18px;margin-bottom:14px}.manageravatar{width:60px;height:60px;background:var(--lime);color:#182638;border-radius:18px;display:grid;place-items:center;font-size:27px}.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#e2f5b5;color:#182638;padding:11px 17px;border-radius:12px;font-weight:750;font-size:12px;box-shadow:0 8px 30px #0006;z-index:20;display:none}.bottomnav{display:none}.empty{padding:25px;text-align:center;color:var(--muted)}
+@media(max-width:760px){.app{padding:13px 12px 95px}.top{margin-bottom:15px}.layout{display:block}.side{display:none}.welcome h2{font-size:23px}.hero{grid-template-columns:1fr;padding:17px}.hero:after{right:4%;font-size:85px}.matchinfo{text-align:left;display:flex;gap:8px;align-items:center}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:12px}.stat strong{font-size:20px}.grid2{grid-template-columns:1fr}.playergrid,.marketgrid{grid-template-columns:1fr}.tactics{grid-template-columns:1fr}.rink{min-height:330px}.bench{grid-template-columns:repeat(2,1fr)}.pill.hide-mobile{display:none}.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#101e30;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:10}.bottomnav button{background:none;border:0;color:var(--muted);font-size:9px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px}.bottomnav button.active{color:var(--lime)}.bottomnav span{font-size:19px}.pagehead{align-items:center}.pagehead h2{font-size:22px}.profilehero{padding:14px}}
+</style>
+<style>
+.clickable{cursor:pointer;transition:transform .15s,border-color .15s}.clickable:hover{border-color:var(--lime);transform:translateY(-1px)}
+.player{cursor:pointer}.player:hover{border-color:var(--lime)}
+.player:focus-visible,.clickable:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.selectlike{min-width:0}
+.checkline{display:flex;align-items:center;gap:8px;padding:7px 8px;border:1px solid var(--line);border-radius:9px;margin:5px 0;background:#172b40;font-size:11px}
+.checkline input{accent-color:var(--lime);width:16px;height:16px}
+.selectline{display:flex;align-items:center;gap:6px;min-width:0}.selectline label{font-size:10px;color:var(--muted);width:58px;flex-shrink:0}.selectline select{flex:1;min-width:0}
+.modalback{position:fixed;inset:0;background:#020914cc;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.modalback.open{display:flex}.modal{width:min(560px,100%);max-height:88vh;overflow:auto;background:#142337;border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:0 20px 70px #0009}
+.modalclose{float:right;border:1px solid var(--line);background:#243a54;color:white;border-radius:9px;padding:7px 11px}
+.profilegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.profilemetric{background:#1b3048;border:1px solid var(--line);border-radius:11px;padding:10px}.profilemetric span{display:block;color:var(--muted);font-size:10px}.profilemetric strong{font-size:19px}
+.rotate-notice{display:none}
+@media (max-width:760px) and (orientation:portrait){
+ body{overflow:hidden}.app,.bottomnav,.toast{display:none!important}
+ .rotate-notice{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;background:var(--bg);z-index:100}
+ .rotate-notice strong{font-size:23px;margin:15px 0 7px}.rotate-notice p{color:var(--muted);max-width:280px;font-size:14px}
+}
+@media (max-width:760px) and (orientation:landscape){
+ .app{padding:9px 10px 78px}.top{margin-bottom:9px}.brand .logo{width:36px;height:36px}
+ .welcome{margin:2px 0 9px}.welcome h2{font-size:19px}.hero{padding:12px}.hero h3{font-size:17px}
+ .stats{grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.stat{padding:8px}.stat strong{font-size:16px}
+ .grid2{grid-template-columns:1.15fr .85fr}.playergrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tactics{grid-template-columns:1.15fr .85fr;gap:8px}.rink{min-height:250px;padding:16px 8px}.slot{width:43px;height:43px}
+ .bench{grid-template-columns:repeat(2,1fr)}.bottomnav{padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ .bottomnav button{font-size:8px;padding:2px}.bottomnav span{font-size:16px}
+}
+@media (min-width:761px){.rotate-notice{display:none!important}}
+</style>
+</head>
+<body><div class="app">
+<header class="top"><div class="brand"><div class="logo">HR</div><div><h1>HOCKEY RIVALS</h1><small>RINK MANAGER · 0.1.1</small></div></div><div class="topright"><div class="pill hide-mobile">🇵🇹 Liga Portugal · 1.ª Divisão</div><div class="pill coins">🪙 <span id="coins">1 250</span></div><div class="pill">👤</div></div></header>
+<div class="layout"><aside class="side" id="sidenav"></aside><main class="main">
+<section class="page active" id="dashboard"><div class="welcome"><div><div class="eyebrow">Época 2026/27 · Jornada 8</div><h2>Bom dia, treinador.</h2><div class="muted" style="font-size:12px">A tua equipa está pronta para voltar à pista.</div></div><button class="btn secondary" onclick="notify('Relatório diário atualizado.')">↻ Atualizar</button></div>
+<div class="hero"><div><div class="eyebrow">Próximo encontro · Hoje, 20:00</div><h3>Noite de jogo em Valongo</h3><div class="matchline"><div class="club"><div class="crest">🦅</div><span>AD Valongo</span></div><span class="vs">VS</span><div class="club"><div class="crest" style="background:#e9d7bd">🟠</div><span>OC Barcelos</span></div></div><div class="muted" style="font-size:11px">Pavilhão Municipal de Valongo · Campeonato</div></div><div class="matchinfo"><strong>20:00</strong><small>Faltam preparar as decisões</small><button class="btn" style="margin-top:12px" onclick="showPage('tactics')">Preparar jogo →</button></div></div>
+<div class="stats"><div class="stat clickable" role="button" tabindex="0" onclick="showPage('fixtures');showFixtureTabByName('table')" onkeydown="if(event.key==='Enter')showPage('fixtures')"><span>Classificação ↗</span><strong>4.º <em>↑ 2</em></strong></div><div class="stat"><span>Pontos</span><strong>15</strong><em>5V · 0E · 2D</em></div><div class="stat"><span>Orçamento</span><strong id="budgetDashboard">€ 185k</strong><em>Disponível</em></div><div class="stat"><span>Objetivo</span><strong>Top 6</strong><em>Dentro do objetivo</em></div></div>
+<div class="grid2"><div class="card"><div class="cardhead"><h3>⭐ Jogadores em destaque</h3><button class="link" onclick="showPage('squad')">Ver plantel →</button></div><div id="featured"></div></div><div class="card"><div class="cardhead"><h3>📰 Jornal da liga</h3><span class="tag">HOJE</span></div><div class="news"><time>Há 2 horas</time><b>Barcelos chega motivado.</b><br>Três vitórias consecutivas colocam o próximo adversário em excelente forma.</div><div class="rowitem"></div><div class="news"><time>Ontem · Mercado</time><b>Reforço confirmado.</b><br>O Sporting garantiu um jovem avançado argentino para esta época.</div><div class="rowitem"></div><div class="news"><time>Ontem · Jornada 7</time><b>Surpresa em Tomar.</b><br>A equipa da casa venceu o líder por 4–3.</div></div></div>
+</section>
+<section class="page" id="squad"><div class="pagehead"><div><div class="eyebrow">A tua equipa</div><h2>Plantel principal</h2><div class="muted" style="font-size:12px" id="squadCount">12 jogadores · Época 2026/27</div></div><span class="tag">AD VALONGO</span></div><div class="tabs"><button class="tab active" onclick="filterPlayers('Todos',this)">Todos</button><button class="tab" onclick="filterPlayers('GR',this)">Guarda-redes</button><button class="tab" onclick="filterPlayers('DEF',this)">Defesas</button><button class="tab" onclick="filterPlayers('MED',this)">Médios</button><button class="tab" onclick="filterPlayers('AVA',this)">Avançados</button></div><div class="playergrid" id="players"></div></section>
+<section class="page" id="tactics">
+<div class="pagehead"><div><div class="eyebrow">Preparação do encontro</div><h2>Tática e alinhamento</h2><div class="muted" style="font-size:12px">Convocatória de 10 · 5 jogadores em pista</div></div><button class="btn" onclick="saveTactics()">Guardar decisões</button></div>
+<div class="card" style="margin-bottom:14px">
+  <div class="cardhead"><h3>📋 Convocatória</h3><span class="tag" id="callupCounter">0 / 10 selecionados</span></div>
+  <div class="muted" style="font-size:11px;margin-bottom:10px">Seleciona exatamente 2 guarda-redes e 8 jogadores de campo. Um GR e quatro jogadores de campo serão titulares; os restantes ficam no banco.</div>
+  <div id="callupList" class="playergrid"></div>
+  <div id="callupWarning" class="muted" style="font-size:11px;margin-top:10px">Seleciona os 10 convocados.</div>
+</div>
+<div class="tactics">
+ <div class="card">
+  <div class="cardhead"><h3>🏑 Alinhamento inicial</h3><span class="tag">1 GR + 4 CAMPO</span></div>
+  <div class="muted" style="font-size:11px;margin-bottom:10px">Escolhe os titulares entre os convocados. Os restantes serão suplentes.</div>
+  <div class="rink" id="rink">
+    <div class="lineup" id="startingKeeper"></div>
+    <div class="lineup" id="startingFieldA"></div>
+    <div class="lineup" id="startingFieldB"></div>
+  </div>
+  <div id="starterSelectors" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px"></div>
+  <div class="cardhead" style="margin-top:16px"><h3>🪑 Banco de suplentes</h3><span class="tag">1 GR + 4 CAMPO</span></div>
+  <div id="benchList" class="bench"></div>
+ </div>
+ <div style="display:grid;gap:14px;align-content:start">
+  <div class="card">
+   <div class="cardhead"><h3>Plano de jogo</h3></div>
+   <label class="muted" style="font-size:11px">Sistema ofensivo</label>
+   <select id="formation" class="selectlike"><option value="2-2">2-2</option><option value="3-1">3-1</option></select>
+   <label class="muted" style="font-size:11px;display:block;margin-top:12px">Abordagem</label>
+   <select id="tempo" class="selectlike"><option>Posse prolongada</option><option>Ataque rápido</option><option>Contra-ataque</option></select>
+   <div class="muted" style="font-size:10px;margin-top:8px">A abordagem define a forma de construir e acelerar os ataques, sem separar as responsabilidades de atacar e defender.</div>
+  </div>
+  <div class="card">
+   <div class="cardhead"><h3>⚡ Powerplay</h3><span class="tag">SUPERIORIDADE</span></div>
+   <div class="muted" style="font-size:10px;margin-bottom:8px">Seleciona os jogadores de campo para a unidade de ataque em superioridade numérica.</div>
+   <div id="powerplayList"></div>
+  </div>
+  <div class="card">
+   <div class="cardhead"><h3>🛡️ Underplay</h3><span class="tag">INFERIORIDADE</span></div>
+   <div class="muted" style="font-size:10px;margin-bottom:8px">Seleciona os jogadores de campo para defender em inferioridade numérica.</div>
+   <div id="underplayList"></div>
+  </div>
+ </div>
+</div>
+<div class="card" style="margin-top:14px">
+ <div class="cardhead"><h3>🔄 Plano de rotações</h3><span class="tag">GESTÃO DE MINUTOS</span></div>
+ <div class="muted" style="font-size:11px;margin-bottom:10px">Define os blocos de rotação. As escolhas ficam guardadas no plano de jogo; podes ajustá-las antes de cada encontro.</div>
+ <div class="tablewrap"><table style="min-width:650px"><thead><tr><th>Bloco</th><th>Minutos</th><th>Jogadores de campo</th></tr></thead><tbody id="rotationRows"></tbody></table></div>
+</div>
+</section>
+<section class="page" id="market"><div class="pagehead"><div><div class="eyebrow">Reforça a equipa</div><h2>Mercado de transferências</h2><div class="muted" style="font-size:12px">Jogadores disponíveis nesta liga · Sem negociação direta.</div></div><span class="tag">€ 185k DISPONÍVEIS</span></div><div class="tabs"><button class="tab active" onclick="filterMarket('Todos',this)">Todos</button><button class="tab" onclick="filterMarket('GR',this)">GR</button><button class="tab" onclick="filterMarket('DEF',this)">DEF</button><button class="tab" onclick="filterMarket('MED',this)">MED</button><button class="tab" onclick="filterMarket('AVA',this)">AVA</button></div><div class="marketgrid" id="marketlist"></div>
+<div class="card" style="margin-top:16px">
+ <div class="cardhead"><h3>📤 Lista de transferíveis</h3><span class="tag">MERCADO ENTRE CLUBES</span></div>
+ <div class="muted" style="font-size:11px;margin-bottom:10px">Coloca um jogador à venda. Os clubes da liga podem contratá-lo durante 7 dias; se não houver proposta, um clube-bot de outro campeonato compra-o automaticamente.</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+  <select id="transferPlayer" class="selectlike" style="flex:1;min-width:180px;margin:0"></select>
+  <input id="transferPrice" type="number" min="1" value="35000" class="selectlike" style="width:130px;margin:0" aria-label="Preço pedido em euros">
+  <button class="btn" onclick="listTransferPlayer()">Colocar à venda</button>
+ </div>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px;flex-wrap:wrap"><span class="muted" id="marketDay">Dia 1 do período de transferências</span><button class="btn secondary" onclick="advanceTransferDay()">Avançar 1 dia →</button></div>
+ <div id="transferListings" style="margin-top:10px"></div>
+</div></section>
+<section class="page" id="fixtures"><div class="pagehead"><div><div class="eyebrow">A tua competição</div><h2>Calendário e classificação</h2><div class="muted" style="font-size:12px">Campeonato · Taça incluída na época</div></div><span class="tag">JORNADA 8</span></div><div class="tabs"><button class="tab active" onclick="showFixtureTab('table',this)">Classificação</button><button class="tab" onclick="showFixtureTab('games',this)">Resultados e jogos</button></div><div id="tableview" class="tablewrap"><table><thead><tr><th>#</th><th>Clube</th><th>J</th><th>V</th><th>E</th><th>D</th><th>DG</th><th>Pts</th></tr></thead><tbody id="standings"></tbody></table></div><div id="gamesview" style="display:none"></div></section>
+<section class="page" id="profile"><div class="pagehead"><div><div class="eyebrow">A tua carreira</div><h2>Perfil do treinador</h2></div></div><div class="profilehero"><div class="manageravatar">🏆</div><div><div class="eyebrow">Treinador nível 6</div><h3 style="margin:4px 0">Rookie do Rinque</h3><div class="muted" style="font-size:11px">Portugal · 1 época concluída · 1 clube gerido</div></div></div><div class="stats"><div class="stat"><span>Experiência</span><strong>2 450</strong><em>+120 esta época</em></div><div class="stat"><span>Vitórias</span><strong>18</strong><em>Carreira</em></div><div class="stat"><span>Títulos</span><strong>1</strong><em>Taça regional</em></div><div class="stat"><span>Ranking global</span><strong>#842</strong><em>Portugal</em></div></div><div class="card"><div class="cardhead"><h3>🏅 Objetivos da época</h3><span class="tag">2/3</span></div><div class="rowitem"><div class="grow"><strong>Terminar no top 6</strong><small>Objetivo do clube</small></div><span style="color:var(--lime)">Em curso</span></div><div class="rowitem"><div class="grow"><strong>Chegar aos quartos da Taça</strong><small>Competição nacional</small></div><span style="color:var(--lime)">Concluído ✓</span></div><div class="rowitem"><div class="grow"><strong>Desenvolver 2 jovens</strong><small>Jogadores sub-21</small></div><span class="muted">1/2</span></div></div></section>
+</main></div></div>
+
+<div class="rotate-notice"><div style="font-size:48px">📱 ↻</div><strong>Roda o ecrã para jogar</strong><p>O Hockey Rivals foi concebido para ser jogado na horizontal. Roda o iPhone para continuares.</p></div>
+<div class="modalback" id="playerModal" onclick="if(event.target===this)closePlayer()">
+ <div class="modal"><button class="modalclose" onclick="closePlayer()">Fechar ✕</button><div id="playerModalContent"></div></div>
+</div>
+
+<nav class="bottomnav" id="bottomnav"></nav><div class="toast" id="toast"></div>
+<style>.selectlike{width:100%;background:#20364f;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:10px;margin-top:6px}</style>
+<script>
+const nav=[['dashboard','⌂','Início'],['squad','👥','Plantel'],['tactics','🏑','Tática'],['market','⇄','Mercado'],['fixtures','▤','Liga'],['profile','♙','Perfil']];
+const players=[['Miguel Silva','GR',82,28,'🇵🇹','Destro'],['Tiago Rocha','GR',76,23,'🇵🇹','Canhoto'],['Rui Pereira','DEF',79,27,'🇵🇹','Destro'],['André Costa','DEF',75,22,'🇵🇹','Canhoto'],['Nuno Santos','DEF',73,25,'🇵🇹','Destro'],['João Martins','MED',86,26,'🇵🇹','Destro'],['Diogo Alves','MED',80,21,'🇵🇹','Canhoto'],['Gonçalo Lima','MED',77,29,'🇵🇹','Destro'],['Pedro Neves','AVA',84,25,'🇵🇹','Canhoto'],['Rafael Costa','AVA',81,24,'🇦🇷','Destro'],['Bruno Reis','AVA',74,20,'🇵🇹','Destro'],['Tomás Pinto','AVA',72,19,'🇪🇸','Canhoto']];
+const market=[['Martín López','AVA',83,24,'🇦🇷',72000],['Enzo García','MED',78,21,'🇪🇸',54000],['Louis Bernard','GR',75,27,'🇫🇷',39000],['Marco Bianchi','DEF',80,29,'🇮🇹',61000],['Diogo Faria','DEF',72,20,'🇵🇹',28000],['Pablo Ruiz','AVA',77,22,'🇪🇸',49000]];
+const clubs=[['1','FC Porto',8,6,1,1,'+17',19],['2','OC Barcelos',8,6,0,2,'+14',18],['3','SL Benfica',8,5,2,1,'+15',17],['4','AD Valongo',7,5,0,2,'+8',15],['5','Sporting CP',8,4,2,2,'+6',14],['6','UD Oliveirense',8,4,1,3,'+2',13],['7','SC Tomar',8,3,1,4,'-3',10],['8','Juventude Pacense',7,2,1,4,'-8',7]];
+function buildNav(){document.getElementById('sidenav').innerHTML=nav.map(([id,ic,n])=>`<button class="navbtn ${id==='dashboard'?'active':''}" onclick="showPage('${id}')"><span class="navicon">${ic}</span>${n}</button>`).join('')+'<div class="sidefoot">HOCKEY RIVALS · BUILD 0.1.1<br>Protótipo local de demonstração</div>';document.getElementById('bottomnav').innerHTML=nav.map(([id,ic,n])=>`<button class="${id==='dashboard'?'active':''}" onclick="showPage('${id}')"><span>${ic}</span>${n}</button>`).join('')}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick').includes(id)));document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick').includes(id)));window.scrollTo({top:0,behavior:'smooth'})}
+function playerCard(p){return `<div class="player"><div class="avatar">${p[4]}</div><div class="grow"><strong>${p[0]}</strong><small><span class="pos">${p[1]}</span> · ${p[3]} anos</small><div class="playerstats"><span>${p[5]}</span><span>Condição 94%</span><span>Moral 88</span></div></div><div class="ratingbox">${p[2]}</div></div>`}
+function renderPlayers(filter='Todos'){document.getElementById('players').innerHTML=players.filter(p=>filter==='Todos'||p[1]===filter).map(playerCard).join('')}
+function renderMarket(filter='Todos'){document.getElementById('marketlist').innerHTML=market.filter(p=>filter==='Todos'||p[1]===filter).map((p,i)=>`<div class="marketitem"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">${p[4]}</div><div class="grow"><strong>${p[0]}</strong><small class="muted">${p[1]} · ${p[3]} anos</small></div><div class="ratingbox">${p[2]}</div></div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:13px"><span class="price">€ ${p[5].toLocaleString('pt-PT')}</span><button class="btn" onclick="buyPlayer(${market.indexOf(p)})">Contratar</button></div></div>`).join('')}
+function filterPlayers(f,b){document.querySelectorAll('#squad .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderPlayers(f)}function filterMarket(f,b){document.querySelectorAll('#market .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderMarket(f)}
+function buyPlayer(i){let p=market[i];if(p[5]>185000){notify('Orçamento insuficiente.');return}if(!confirm(`Contratar ${p[0]} por € ${p[5].toLocaleString('pt-PT')}?`))return;market.splice(i,1);renderMarket(document.querySelector('#market .tab.active')?.textContent==='Todos'?'Todos':'Todos');notify(`${p[0]} contratado! O mercado foi atualizado.`)}
+function showFixtureTab(which,b){document.querySelectorAll('#fixtures .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('tableview').style.display=which==='table'?'block':'none';document.getElementById('gamesview').style.display=which==='games'?'block':'none'}
+function simulate(){let a=2+Math.floor(Math.random()*4),b=1+Math.floor(Math.random()*4);document.getElementById('gamesview').innerHTML=`<div class="fixture"><span>Jornada 7 · AD Valongo vs SC Tomar</span><strong class="score">${a} – ${b}</strong><span class="tag">Terminado</span></div><div class="fixture"><span>Hoje, 20:00 · AD Valongo vs OC Barcelos</span><strong class="score">— : —</strong><span class="tag">Por jogar</span></div><button class="btn secondary" onclick="notify('A simulação de jogos anteriores é apenas demonstrativa.')">Ver relatório de jogo</button>`}
+function saveTactics(){notify('Tática guardada para o encontro das 20:00.')}function notify(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+buildNav();renderPlayers();renderMarket();document.getElementById('featured').innerHTML=[players[5],players[8],players[0]].map(p=>`<div class="rowitem"><div class="avatar">${p[4]}</div><div class="grow"><strong>${p[0]}</strong><small>${p[1]} · ${p[3]} anos</small></div><div class="rating">${p[2]}</div></div>`).join('');document.getElementById('standings').innerHTML=clubs.map(c=>`<tr><td>${c[0]}</td><td><strong>${c[1]}</strong></td><td>${c[2]}</td><td>${c[3]}</td><td>${c[4]}</td><td>${c[5]}</td><td>${c[6]}</td><td><strong>${c[7]}</strong></td></tr>`).join('');simulate();
+</script>
+<script>
+/* HOCKEY RIVALS 0.1.1 — playable management layer */
+let budget = 185000;
+let transferDay = 1;
+let transferListings = [];
+let calledUp = [0,1,2,3,4,5,6,7,8,9]; // 2 GR + 8 jogadores de campo; 5 titulares e 5 suplentes.
+let starters = {keeper:0, field:[2,5,8,9]};
+let powerplay = [5,8,9,10];
+let underplay = [2,3,5,6];
+let rotations = [
+ {label:'Rotação 1',minutes:'0–5',players:[2,5,8,9]},
+ {label:'Rotação 2',minutes:'5–10',players:[3,6,10,11]},
+ {label:'Rotação 3',minutes:'10–15',players:[2,5,8,9]},
+ {label:'Rotação 4',minutes:'15–20',players:[3,6,10,11]},
+ {label:'Rotação 5',minutes:'20–25',players:[2,5,8,9]},
+ {label:'Rotação 6',minutes:'25–30',players:[3,6,10,11]},
+ {label:'Rotação 7',minutes:'30–35',players:[2,5,8,9]},
+ {label:'Rotação 8',minutes:'35–40',players:[3,6,10,11]}
+];
+let formation = '2-2';
+let savedApproach = 'Posse prolongada';
+let playerStats = {};
+const initialPlayerCount = players.length;
+
+function money(n){return '€ '+Number(n).toLocaleString('pt-PT')}
+function updateBudget(){
+ const c=document.getElementById('coins'); if(c)c.textContent=budget.toLocaleString('pt-PT');
+ const d=document.getElementById('budgetDashboard');if(d)d.textContent=money(budget);
+ const tag=document.querySelector('#market .pagehead .tag');if(tag)tag.textContent=money(budget)+' DISPONÍVEIS';
+}
+function showFixtureTabByName(which){
+ const b=[...document.querySelectorAll('#fixtures .tab')].find(x=>x.textContent.trim()===(which==='table'?'Classificação':'Resultados e jogos'));
+ if(b)showFixtureTab(which,b);
+}
+function playerKey(p){return p[0]}
+function profileFor(p){
+ return playerStats[playerKey(p)] || {
+  attack:Math.min(99,Math.max(45,p[2]+(p[1]==='AVA'?5:p[1]==='MED'?1:-4))),
+  defence:Math.min(99,Math.max(45,p[2]+(p[1]==='DEF'?6:p[1]==='GR'?-8:-1))),
+  technique:Math.min(99,Math.max(45,p[2]+2)),speed:Math.min(99,Math.max(45,p[2]+(p[1]==='AVA'?3:0))),
+  condition:94,morale:88,goals:p[1]==='AVA'?Math.max(1,Math.round((p[2]-65)/5)):Math.max(0,Math.round((p[2]-75)/12)),
+  assists:p[1]==='MED'?4:2,matches:7
+ };
+}
+function playerCard(p){
+ return `<div class="player" role="button" tabindex="0" onclick="openPlayer('${encodeURIComponent(p[0])}')" onkeydown="if(event.key==='Enter')openPlayer('${encodeURIComponent(p[0])}')"><div class="avatar">${p[4]}</div><div class="grow"><strong>${p[0]}</strong><small><span class="pos">${p[1]}</span> · ${p[3]} anos</small><div class="playerstats"><span>${p[5]}</span><span>Condição ${profileFor(p).condition}%</span><span>Moral ${profileFor(p).morale}</span></div></div><div class="ratingbox">${p[2]}</div></div>`;
+}
+function renderPlayers(filter='Todos'){
+ const el=document.getElementById('players');if(!el)return;
+ el.innerHTML=players.filter(p=>filter==='Todos'||p[1]===filter).map(playerCard).join('');
+ const count=document.getElementById('squadCount');if(count)count.textContent=players.length+' jogadores · Época 2026/27';
+}
+function openPlayer(encodedName){
+ const name=decodeURIComponent(encodedName),p=players.find(x=>x[0]===name);if(!p)return;
+ const s=profileFor(p);
+ document.getElementById('playerModalContent').innerHTML=`
+ <div class="eyebrow">Ficha do jogador</div><div style="display:flex;gap:13px;align-items:center;margin-top:12px"><div class="avatar" style="width:58px;height:58px;font-size:24px">${p[4]}</div><div><h2 style="margin:0">${p[0]}</h2><div class="muted" style="font-size:12px">${p[1]} · ${p[3]} anos · ${p[5]}</div></div><div class="ratingbox">${p[2]}</div></div>
+ <h3 style="margin:18px 0 8px">Características</h3><div class="profilegrid">
+ ${[['Ataque',s.attack],['Defesa',s.defence],['Técnica',s.technique],['Velocidade',s.speed],['Condição',s.condition],['Moral',s.morale]].map(x=>`<div class="profilemetric"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('')}
+ </div><h3 style="margin:18px 0 8px">Estatísticas da época</h3><div class="profilegrid">
+ ${[['Jogos',s.matches],['Golos',s.goals],['Assistências',s.assists]].map(x=>`<div class="profilemetric"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('')}
+ </div>`;
+ document.getElementById('playerModal').classList.add('open');
+}
+function closePlayer(){document.getElementById('playerModal').classList.remove('open')}
+function renderFeatured(){
+ const el=document.getElementById('featured');if(!el)return;
+ el.innerHTML=[players.find(p=>p[0]==='João Martins'),players.find(p=>p[0]==='Pedro Neves'),players.find(p=>p[1]==='GR')].filter(Boolean).map(p=>`<div class="rowitem clickable" onclick="openPlayer('${encodeURIComponent(p[0])}')"><div class="avatar">${p[4]}</div><div class="grow"><strong>${p[0]}</strong><small>${p[1]} · ${p[3]} anos</small></div><div class="rating">${p[2]}</div></div>`).join('');
+}
+function renderCallup(){
+ const el=document.getElementById('callupList');if(!el)return;
+ el.innerHTML=players.map((p,i)=>`<label class="checkline"><input type="checkbox" ${calledUp.includes(i)?'checked':''} onchange="toggleCallup(${i},this.checked)"><span style="flex:1">${p[0]} <span class="muted">(${p[1]})</span></span><b>${p[2]}</b></label>`).join('');
+ const gr=calledUp.filter(i=>players[i][1]==='GR').length,field=calledUp.length-gr;
+ const c=document.getElementById('callupCounter');if(c)c.textContent=calledUp.length+' / 10 selecionados';
+ const warning=document.getElementById('callupWarning');
+ if(warning){warning.textContent=calledUp.length===10&&gr===2&&field===8?'Convocatória válida: 2 GR e 8 jogadores de campo.':'Necessário: 10 jogadores, exatamente 2 GR e 8 jogadores de campo.';warning.style.color=calledUp.length===10&&gr===2&&field===8?'var(--lime)':'var(--gold)'}
+ renderStarterSelectors();renderSpecialTeams();renderRotations();renderBench();
+}
+function toggleCallup(i,checked){
+ if(checked){if(calledUp.length>=10){notify('A convocatória já tem 10 jogadores.');renderCallup();return}calledUp.push(i)}
+ else{calledUp=calledUp.filter(x=>x!==i);if(starters.keeper===i)starters.keeper=null;starters.field=starters.field.filter(x=>x!==i)}
+ renderCallup();
+}
+function eligibleGoalkeepers(){return calledUp.filter(i=>players[i][1]==='GR')}
+function fieldCallups(){return calledUp.filter(i=>players[i][1]!=='GR')}
+function selectOptions(indices,selected){return indices.map(i=>`<option value="${i}" ${i===selected?'selected':''}>${players[i][0]} · ${players[i][1]}</option>`).join('')}
+function renderStarterSelectors(){
+ const keeper=calledUp.filter(i=>players[i][1]==='GR'),field=fieldCallups();
+ if(starters.keeper==null||!keeper.includes(starters.keeper))starters.keeper=keeper[0]??null;
+ starters.field=starters.field.filter(i=>field.includes(i)).slice(0,4);
+ while(starters.field.length<4){const next=field.find(i=>!starters.field.includes(i));if(next===undefined)break;starters.field.push(next)}
+ const box=document.getElementById('starterSelectors');if(!box)return;
+ box.innerHTML=`<div class="selectline"><label>GR titular</label><select class="selectlike" onchange="starters.keeper=Number(this.value);renderRink()">${selectOptions(keeper,starters.keeper)}</select></div>`+
+ [0,1,2,3].map((n)=>`<div class="selectline"><label>Campo ${n+1}</label><select class="selectlike" onchange="changeStarter(${n},Number(this.value))">${selectOptions(field,starters.field[n])}</select></div>`).join('');
+ renderRink();
+}
+function changeStarter(slot,index){
+ if(starters.field.some((x,i)=>i!==slot&&x===index)){notify('Cada titular tem de ser um jogador diferente.');renderStarterSelectors();return}
+ starters.field[slot]=index;renderRink();
+}
+function renderRink(){
+ const k=document.getElementById('startingKeeper'),a=document.getElementById('startingFieldA'),b=document.getElementById('startingFieldB');if(!k)return;
+ const p=starters.keeper==null?null:players[starters.keeper];
+ k.innerHTML=p?`<div class="slot">${p[4]}<small>GR · ${p[0].split(' ')[0]}</small></div>`:'<div class="slot">GR<small>Selecionar</small></div>';
+ const names=starters.field.map(i=>players[i]).filter(Boolean);
+ a.innerHTML=names.slice(0,2).map(p=>`<div class="slot">${p[4]}<small>${p[0].split(' ')[0]}</small></div>`).join('');
+ b.innerHTML=names.slice(2,4).map(p=>`<div class="slot">${p[4]}<small>${p[0].split(' ')[0]}</small></div>`).join('');
+}
+function renderBench(){
+ const el=document.getElementById('benchList');if(!el)return;
+ const subs=calledUp.filter(i=>i!==starters.keeper&&!starters.field.includes(i));
+ el.innerHTML=subs.map(i=>`<div class="benchitem"><span>${players[i][0]}</span><b>${players[i][1]}</b></div>`).join('')||'<div class="empty">Os suplentes aparecem aqui.</div>';
+}
+function renderSpecialTeams(){
+ const field=fieldCallups();
+ for(const [id,arr] of [['powerplayList',powerplay],['underplayList',underplay]]){
+  const el=document.getElementById(id);if(!el)continue;
+  el.innerHTML=field.map(i=>`<label class="checkline"><input type="checkbox" ${arr.includes(i)?'checked':''} onchange="toggleSpecial('${id}',${i},this.checked)"><span>${players[i][0]}</span></label>`).join('')||'<div class="muted">Convoca jogadores de campo para configurar esta unidade.</div>';
+ }
+}
+function toggleSpecial(id,i,checked){
+ const arr=id==='powerplayList'?powerplay:underplay;
+ if(checked){if(!arr.includes(i))arr.push(i)}else{const n=arr.indexOf(i);if(n>=0)arr.splice(n,1)}
+}
+function renderRotations(){
+ const el=document.getElementById('rotationRows');if(!el)return;
+ const field=fieldCallups();
+ el.innerHTML=rotations.map((r,ri)=>`<tr><td>${r.label}</td><td>${r.minutes} min</td><td><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px">${[0,1,2,3].map((n)=>`<select class="selectlike" style="margin:0;padding:6px;font-size:10px" onchange="rotations[${ri}].players[${n}]=Number(this.value)">${selectOptions(field,r.players[n])}</select>`).join('')}</div></td></tr>`).join('');
+}
+function saveTactics(){
+ const gr=calledUp.filter(i=>players[i][1]==='GR').length,field=calledUp.length-gr;
+ if(calledUp.length!==10||gr!==2||field!==8){notify('Convocatória inválida: seleciona 2 GR e 8 jogadores de campo.');return}
+ if(starters.keeper==null||starters.field.length!==4||new Set(starters.field).size!==4){notify('Seleciona 1 GR e 4 titulares de campo diferentes.');return}
+ if(!calledUp.includes(starters.keeper)||starters.field.some(i=>!calledUp.includes(i))){notify('Os titulares têm de pertencer à convocatória.');return}
+ formation=document.getElementById('formation').value;savedApproach=document.getElementById('tempo').value;
+ notify('Plano de jogo e alinhamento guardados.');
+}
+function buyPlayer(i){
+ const p=market[i];if(!p)return;
+ if(p[5]>budget){notify('Orçamento insuficiente.');return}
+ if(!confirm(`Contratar ${p[0]} por ${money(p[5])}?`))return;
+ budget-=p[5];players.push([p[0],p[1],p[2],p[3],p[4],p[1]==='GR'?'Destro': 'Destro']);
+ market.splice(i,1);updateBudget();renderMarket('Todos');renderPlayers();renderFeatured();refreshTransferPlayerSelect();notify(`${p[0]} contratado por ${money(p[5])}. Orçamento atualizado.`);
+}
+function renderMarket(filter='Todos'){
+ const el=document.getElementById('marketlist');if(!el)return;
+ el.innerHTML=market.filter(p=>filter==='Todos'||p[1]===filter).map(p=>`<div class="marketitem"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">${p[4]}</div><div class="grow"><strong>${p[0]}</strong><small class="muted">${p[1]} · ${p[3]} anos</small></div><div class="ratingbox">${p[2]}</div></div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:13px"><span class="price">${money(p[5])}</span><button class="btn" onclick="buyPlayer(${market.indexOf(p)})">Contratar</button></div></div>`).join('')||'<div class="empty">Não há jogadores disponíveis nesta posição.</div>';
+}
+function refreshTransferPlayerSelect(){
+ const el=document.getElementById('transferPlayer');if(!el)return;
+ el.innerHTML=players.map((p,i)=>`<option value="${i}">${p[0]} · ${p[1]}</option>`).join('');
+}
+function listTransferPlayer(){
+ const index=Number(document.getElementById('transferPlayer').value),price=Number(document.getElementById('transferPrice').value),p=players[index];
+ if(!p||!Number.isFinite(price)||price<=0){notify('Indica um jogador e um preço válido.');return}
+ if(transferListings.some(x=>x.name===p[0])){notify('Este jogador já está na lista de transferíveis.');return}
+ if(calledUp.includes(index)){notify('Retira primeiro o jogador da convocatória antes de o colocar à venda.');return}
+ transferListings.push({name:p[0],player:p,price,expires:transferDay+7,listed:transferDay});
+ players.splice(index,1);
+ calledUp=calledUp.map(i=>i>index?i-1:i);
+ starters.field=starters.field.map(i=>i>index?i-1:i);if(starters.keeper>index)starters.keeper--;
+ refreshTransferPlayerSelect();renderPlayers();renderTransferListings();renderCallup();notify(p[0]+' colocado à venda por 7 dias.');
+}
+function renderTransferListings(){
+ const el=document.getElementById('transferListings');if(!el)return;
+ document.getElementById('marketDay').textContent='Dia '+transferDay+' do período de transferências';
+ el.innerHTML=transferListings.map((x,i)=>`<div class="fixture"><div class="grow"><strong>${x.name}</strong><small class="muted" style="display:block">${money(x.price)} · termina no dia ${x.expires}</small></div><span class="tag">${Math.max(0,x.expires-transferDay)} dias restantes</span><button class="btn secondary" onclick="cancelTransferListing(${i})">Retirar</button></div>`).join('')||'<div class="empty">Ainda não tens jogadores à venda.</div>';
+}
+function cancelTransferListing(i){
+ const x=transferListings[i];if(!x)return;
+ players.push(x.player);transferListings.splice(i,1);refreshTransferPlayerSelect();renderPlayers();renderTransferListings();notify(x.name+' regressou ao plantel.');
+}
+function advanceTransferDay(){
+ transferDay++;
+ let sold=[];
+ transferListings=transferListings.filter(x=>{
+  if(transferDay>=x.expires){
+   budget+=x.price; sold.push(x);return false;
+  }return true;
+ });
+ updateBudget();renderTransferListings();renderPlayers();refreshTransferPlayerSelect();
+ if(sold.length)notify(sold.map(x=>x.name).join(', ')+' vendido a clube-bot. Receita: '+money(sold.reduce((a,x)=>a+x.price,0))+'.');
+ else notify('Dia '+transferDay+': mercado atualizado. Os clubes da liga ainda podem contratar os jogadores.');
+}
+function filterPlayers(f,b){document.querySelectorAll('#squad .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderPlayers(f)}
+function filterMarket(f,b){document.querySelectorAll('#market .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderMarket(f)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick').includes(id)));document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick').includes(id)));window.scrollTo({top:0,behavior:'smooth'});if(id==='tactics')renderCallup();if(id==='market'){refreshTransferPlayerSelect();renderTransferListings()}}
+function simulate(){document.getElementById('gamesview').innerHTML=`<div class="fixture"><span>Jornada 7 · AD Valongo vs SC Tomar</span><strong class="score">3 – 2</strong><span class="tag">Terminado</span></div><div class="fixture"><span>Hoje, 20:00 · AD Valongo vs OC Barcelos</span><strong class="score">— : —</strong><span class="tag">Por jogar</span></div><div class="muted" style="font-size:11px;padding:8px">Os resultados apresentados são dados demonstrativos do protótipo.</div>`}
+renderPlayers();renderMarket();renderFeatured();updateBudget();refreshTransferPlayerSelect();renderTransferListings();renderCallup();
+document.getElementById('formation').value=formation;document.getElementById('tempo').value=savedApproach;
+</script>
+
+</body></html>
